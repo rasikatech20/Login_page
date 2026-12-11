@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+.input-box{
+    @apply bg-white rounded-2xl m-2 border-2 focus:bg-pink-300 dark:text-white dark:bg-black;
+}
+@theme{
+    --color-bluishpurple:#7d74c4;
+}
