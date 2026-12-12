@@ -1,4 +1,3 @@
-const Credentials=require("./models/credentials.js");
 const mongoose=require("mongoose");
 
 const express=require("express");
@@ -12,27 +11,8 @@ app.use(cors());
 app.use(express.json());
 
 //endpoints
-app.post("/verify",async (req,res)=>{
-    try{
-        const cred=await Credentials.find({
-            "username":req.body.username,
-            "password":req.body.password
-        });
-        if(cred.length==0){
-            return res.status(404).json({
-                "message":"Invalid username/password"
-            });
-        }
-        return res.status(200).json({
-            "message":"Login Successful!"
-        });
-    }
-    catch(Error){
-        res.status(404).json({
-            "message":"Unexpected errors"
-        });
-    }
-})
+const auth=require("./routes/authRoutes.js");
+app.use("/",auth);
 
 mongoose.connect(process.env.MONGO_URL).then(()=>{
     console.log("mongodb connected successfully!");
